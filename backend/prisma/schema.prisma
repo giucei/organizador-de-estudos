@@ -1,0 +1,60 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Prioridade {
+  BAIXA
+  MEDIA
+  ALTA
+}
+
+enum StatusTarefa {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  email     String   @unique @db.VarChar(150)
+  senha     String   @db.VarChar(255)
+  criadoEm  DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  disciplinas Disciplina[]
+  tarefas     Tarefa[]
+}
+
+model Disciplina {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  criadoEm  DateTime @default(now())
+
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  tarefas Tarefa[]
+}
+
+model Tarefa {
+  id          Int          @id @default(autoincrement())
+  titulo      String       @db.VarChar(150)
+  descricao   String?      @db.Text
+  prazo       DateTime?
+  prioridade  Prioridade   @default(MEDIA)
+  status      StatusTarefa @default(PENDENTE)
+  criadoEm    DateTime     @default(now())
+  atualizadoEm DateTime    @updatedAt
+
+  usuarioId   Int
+  disciplinaId Int?
+
+  usuario     Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  disciplina  Disciplina? @relation(fields: [disciplinaId], references: [id], onDelete: SetNull)
+}
