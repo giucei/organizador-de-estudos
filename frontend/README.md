@@ -1,0 +1,1 @@
+Consulte o [README principal](../README.md) para instalação integrada, configuração da API e endpoints. O modo demonstração utiliza dados temporários claramente identificados; para persistência, inicie o backend e configure `VITE_API_URL`.
